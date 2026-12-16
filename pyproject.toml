@@ -198,7 +198,12 @@ before-all = """
     fi
 
     # Install dependencies and configure OpenMP
-    brew install llvm libomp gsl libtool open-mpi graphviz ncurses cmake hdf5
+    if [[ "$ARCH" == "x86_64" ]]; then
+      # No Homebrew bottles for Intel: install only what the wheel links against
+      brew install libomp gsl libtool
+    else
+      brew install llvm libomp gsl libtool open-mpi graphviz ncurses cmake hdf5
+    fi
     brew install boost@1.85
     brew link boost@1.85 --force
     brew link --force libomp
