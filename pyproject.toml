@@ -204,8 +204,7 @@ before-all = """
     else
       brew install llvm libomp gsl libtool open-mpi graphviz ncurses cmake hdf5
     fi
-    brew install boost@1.85
-    brew link boost@1.85 --force
+    brew install boost
     brew link --force libomp
 
     # Get actual Homebrew prefix and verify it matches expected
